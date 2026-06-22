@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { fetchTasks, updateTaskStatus } from "../store/taskSlice";
+import { deleteTask, fetchTasks, updateTaskStatus } from "../store/taskSlice";
 import type { RootState } from "../store/store";
 import { useAppDispatch, useAppSelector } from "../hooks/hooks";
 
@@ -19,11 +19,16 @@ const TaskList = () => {
   if (error) {
     return <div>Error: {error}</div>;
   }
+
+  const sortedTasks = [...tasks].sort(
+    (a, b) => Number(a.completed) - Number(b.completed),
+  );
+
   return (
     <div>
       <h2>Task List</h2>
       <ul>
-        {tasks.map((task) => (
+        {sortedTasks.map((task) => (
           <li key={task.id}>
             {task.title}
             <input
@@ -35,6 +40,12 @@ const TaskList = () => {
                 )
               }
             />
+            <button
+              type="button"
+              onClick={() => dispatch(deleteTask({ id: task.id }))}
+            >
+              Delete
+            </button>
           </li>
         ))}
       </ul>

@@ -17,7 +17,23 @@ export const fetchTasks = createAsyncThunk("tasks/fetchTasks", async () => {
 export const updateTaskStatus = createAsyncThunk(
   "tasks/updateTaskStatus",
   async ({ id, completed }: { id: string; completed: boolean }, thunkAPI) => {
-    await axiosApi.patch("/tasks/${id}.json", { completed: !completed });
+    await axiosApi.patch(`/tasks/${id}.json`, { completed: !completed });
+    await thunkAPI.dispatch(fetchTasks());
+  },
+);
+
+export const createTask = createAsyncThunk(
+  "tasks/createTask",
+  async ({ title }: { title: string }, thunkAPI) => {
+    await axiosApi.post("/tasks.json", { title, completed: false });
+    await thunkAPI.dispatch(fetchTasks());
+  },
+);
+
+export const deleteTask = createAsyncThunk(
+  "tasks/deleteTask",
+  async ({ id }: { id: string }, thunkAPI) => {
+    await axiosApi.delete(`/tasks/${id}.json`);
     await thunkAPI.dispatch(fetchTasks());
   },
 );
