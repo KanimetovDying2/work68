@@ -12,7 +12,7 @@ const TaskList = () => {
 
   useEffect(() => {
     dispatch(fetchTasks());
-  }, []);
+  }, [dispatch]);
   if (loading) {
     return (
       <div>
