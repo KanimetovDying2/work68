@@ -14,6 +14,14 @@ export const fetchTasks = createAsyncThunk("tasks/fetchTasks", async () => {
   return response.data;
 });
 
+export const updateTaskStatus = createAsyncThunk(
+  "tasks/updateTaskStatus",
+  async ({ id, completed }: { id: string; completed: boolean }, thunkAPI) => {
+    await axiosApi.patch("/tasks/${id}.json", { completed: !completed });
+    await thunkAPI.dispatch(fetchTasks());
+  },
+);
+
 export const slice = createSlice({
   name: "tasks",
   initialState,
